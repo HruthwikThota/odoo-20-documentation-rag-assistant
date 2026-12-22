@@ -104,10 +104,13 @@ st.markdown(
         margin: 8px 0 12px;
     }
 
-    [data-testid="stSidebar"] [data-baseweb="select"] > div {
-        background: #352244;
-        border: 1px solid #a65ae1;
-        border-radius: 10px;
+    [data-testid="stSidebar"] [data-baseweb="select"] > div,
+    [data-testid="stSidebar"] [data-baseweb="select"] input {
+        background: #352244 !important;
+        color: #F5EAFE !important;
+        -webkit-text-fill-color: #F5EAFE !important;
+        border: 1px solid #a65ae1 !important;
+        border-radius: 10px !important;
     }
     [data-testid="stSidebar"] .stButton button {
         background: #382347;
@@ -122,43 +125,61 @@ st.markdown(
         border-color: #d88aff;
     }
 
-    /* Dropdown menu background */
-    [data-testid="stSidebar"] [data-baseweb="popover"] {
+    /* Portal-rendered selectbox dropdown menu (outside stSidebar in DOM) */
+    div[data-baseweb="popover"],
+    div[data-baseweb="popover"] > div,
+    div[data-baseweb="menu"] {
         background: #241333 !important;
+        background-color: #241333 !important;
         border: 1px solid #8B45B5 !important;
         border-radius: 12px !important;
+        box-shadow: 0 14px 36px rgba(10, 4, 20, 0.72) !important;
     }
 
-    /* Dropdown options */
-    [data-testid="stSidebar"] [role="listbox"] {
+    ul[role="listbox"],
+    div[role="listbox"] {
         background: #241333 !important;
+        background-color: #241333 !important;
+        color: #F5EAFE !important;
     }
 
-    /* Individual options */
-    [data-testid="stSidebar"] [role="option"] {
+    li[role="option"],
+    div[role="option"] {
         background: #241333 !important;
+        background-color: #241333 !important;
         color: #F5EAFE !important;
         padding: 11px 14px !important;
     }
 
-    /* Hover option */
-    [data-testid="stSidebar"] [role="option"]:hover {
+    li[role="option"] *,
+    div[role="option"] * {
+        color: inherit !important;
+        background: transparent !important;
+    }
+
+    li[role="option"]:hover,
+    div[role="option"]:hover,
+    li[role="option"][data-highlighted="true"],
+    div[role="option"][data-highlighted="true"] {
         background: #633080 !important;
+        background-color: #633080 !important;
         color: #FFFFFF !important;
     }
 
-    /* Selected option */
-    [data-testid="stSidebar"] [aria-selected="true"] {
+    li[role="option"][aria-selected="true"],
+    div[role="option"][aria-selected="true"] {
         background: #713B91 !important;
+        background-color: #713B91 !important;
         color: #FFFFFF !important;
     }
 
-    /* Dropdown scrollbar */
-    [data-testid="stSidebar"] [role="listbox"]::-webkit-scrollbar {
+    ul[role="listbox"]::-webkit-scrollbar,
+    div[role="listbox"]::-webkit-scrollbar {
         width: 6px;
     }
 
-    [data-testid="stSidebar"] [role="listbox"]::-webkit-scrollbar-thumb {
+    ul[role="listbox"]::-webkit-scrollbar-thumb,
+    div[role="listbox"]::-webkit-scrollbar-thumb {
         background: #A855F7;
         border-radius: 10px;
     }
