@@ -122,6 +122,47 @@ st.markdown(
         border-color: #d88aff;
     }
 
+    /* Dropdown menu background */
+    [data-testid="stSidebar"] [data-baseweb="popover"] {
+        background: #241333 !important;
+        border: 1px solid #8B45B5 !important;
+        border-radius: 12px !important;
+    }
+
+    /* Dropdown options */
+    [data-testid="stSidebar"] [role="listbox"] {
+        background: #241333 !important;
+    }
+
+    /* Individual options */
+    [data-testid="stSidebar"] [role="option"] {
+        background: #241333 !important;
+        color: #F5EAFE !important;
+        padding: 11px 14px !important;
+    }
+
+    /* Hover option */
+    [data-testid="stSidebar"] [role="option"]:hover {
+        background: #633080 !important;
+        color: #FFFFFF !important;
+    }
+
+    /* Selected option */
+    [data-testid="stSidebar"] [aria-selected="true"] {
+        background: #713B91 !important;
+        color: #FFFFFF !important;
+    }
+
+    /* Dropdown scrollbar */
+    [data-testid="stSidebar"] [role="listbox"]::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    [data-testid="stSidebar"] [role="listbox"]::-webkit-scrollbar-thumb {
+        background: #A855F7;
+        border-radius: 10px;
+    }
+
     /* Section styling */
     .section-title {
         font-size: 25px;
