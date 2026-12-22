@@ -1,4 +1,3 @@
-
 """Odoo 20.0 Documentation RAG Assistant."""
 
 import os
@@ -38,9 +37,49 @@ st.markdown("""
     padding-bottom: 2rem;
 }
 
+/* Keep main canvas contrast consistent across light/dark host themes */
+[data-testid="stAppViewContainer"],
+[data-testid="stAppViewContainer"] > .main {
+    color: #1F2937;
+}
+
+[data-testid="stHeader"] {
+    background: transparent;
+}
+
 [data-testid="stSidebar"] {
     background: #F8F4F8;
     border-right: 1px solid #E6D9E7;
+    color: #2D1F2D;
+}
+
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] span,
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] div,
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"],
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] {
+    color: #2D1F2D;
+}
+
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"],
+[data-testid="stSidebar"] .stCaption {
+    color: #5A4B5C !important;
+}
+
+[data-testid="stSidebar"] [data-baseweb="select"] > div,
+[data-testid="stSidebar"] [data-baseweb="select"] span,
+[data-testid="stSidebar"] [data-baseweb="select"] svg {
+    background-color: #FFFFFF !important;
+    color: #2D1F2D !important;
+    fill: #2D1F2D !important;
+    border-color: #D6C3D8 !important;
+}
+
+ul[data-testid="stSelectboxVirtualDropdown"],
+div[data-baseweb="popover"] li,
+div[data-baseweb="popover"] div {
+    color: #2D1F2D !important;
 }
 
 .hero {
@@ -49,17 +88,18 @@ st.markdown("""
     border-radius: 22px;
     padding: 24px;
     margin: 15px 0 22px;
+    color: #2D1F2D;
 }
 
 .hero-title {
-    color: #714B67;
+    color: #714B67 !important;
     font-size: 2.2rem;
     font-weight: 750;
     margin: 0;
 }
 
 .hero-subtitle {
-    color: #514052;
+    color: #3F3140 !important;
     font-size: 1.05rem;
     margin-top: 8px;
 }
@@ -67,7 +107,8 @@ st.markdown("""
 .unofficial {
     display: inline-block;
     background: #F8E2E9;
-    color: #714B67;
+    color: #5E3653 !important;
+    border: 1px solid #E4C2D0;
     border-radius: 20px;
     padding: 5px 12px;
     font-size: 12px;
@@ -76,65 +117,143 @@ st.markdown("""
 }
 
 .stat {
-    background: white;
+    background: #FFFFFF;
     border: 1px solid #E9DDEB;
     border-radius: 13px;
     padding: 13px;
     text-align: center;
-    color: #714B67;
+    color: #5E3653 !important;
     font-weight: 600;
     margin-bottom: 10px;
 }
 
 .section-heading {
-    color: #714B67;
+    color: #5E3653 !important;
     font-size: 1.35rem;
     font-weight: 700;
     margin: 22px 0 12px;
 }
 
 div[data-testid="stButton"] > button {
-    border: 1px solid #E4D6E7;
+    border: 1px solid #D8C4DA;
     border-radius: 13px;
-    background: white;
-    color: #493449;
+    background: #FFFFFF;
+    color: #2D1F2D !important;
     min-height: 65px;
     text-align: left;
     padding: 12px 16px;
     transition: 0.2s ease;
 }
 
+div[data-testid="stButton"] > button p,
+div[data-testid="stButton"] > button span {
+    color: #2D1F2D !important;
+}
+
 div[data-testid="stButton"] > button:hover {
-    border-color: #875A7B;
-    color: #714B67;
-    box-shadow: 0 4px 14px rgba(113,75,103,0.12);
+    border-color: #714B67;
+    background: #FDF9FE;
+    color: #5E3653 !important;
+    box-shadow: 0 4px 14px rgba(113,75,103,0.14);
 }
 
 [data-testid="stChatMessage"] {
-    border: 1px solid #E9E0EA;
+    border: 1px solid #DFD2E1;
     border-radius: 15px;
     padding: 15px;
     margin-bottom: 12px;
-    background: white;
+    background: #FFFFFF;
+    color: #1F2937;
+}
+
+[data-testid="stChatMessage"] p,
+[data-testid="stChatMessage"] li,
+[data-testid="stChatMessage"] span,
+[data-testid="stChatMessage"] code,
+[data-testid="stChatMessage"] [data-testid="stMarkdownContainer"] {
+    color: #1F2937 !important;
+}
+
+[data-testid="stChatMessage"] a {
+    color: #6B3FA0 !important;
+    text-decoration: underline;
 }
 
 [data-testid="stChatInput"] {
-    border-color: #B995B8;
+    border-color: #9D739B;
     border-radius: 15px;
+    background: #FFFFFF !important;
+}
+
+[data-testid="stChatInput"] textarea,
+[data-testid="stChatInput"] input {
+    color: #1F2937 !important;
+    -webkit-text-fill-color: #1F2937 !important;
+    background: #FFFFFF !important;
+}
+
+[data-testid="stChatInput"] textarea::placeholder,
+[data-testid="stChatInput"] input::placeholder {
+    color: #6B7280 !important;
+    -webkit-text-fill-color: #6B7280 !important;
+    opacity: 1 !important;
 }
 
 [data-testid="stExpander"] {
-    border: 1px solid #E7DCE8;
+    border: 1px solid #D8C4DA;
     border-radius: 12px;
     background: #FBF9FC;
+    color: #2D1F2D;
+}
+
+[data-testid="stExpander"] summary,
+[data-testid="stExpander"] summary span,
+[data-testid="stExpander"] p,
+[data-testid="stExpander"] [data-testid="stMarkdownContainer"],
+[data-testid="stExpander"] [data-testid="stCaptionContainer"] {
+    color: #2D1F2D !important;
+}
+
+[data-testid="stExpander"] a {
+    color: #6B3FA0 !important;
 }
 
 .sidebar-note {
-    color: #6D626D;
-    font-size: 0.8rem;
+    color: #4A3C4C !important;
+    font-size: 0.82rem;
     line-height: 1.6;
 }
 
+.sidebar-note a {
+    color: #6B3FA0 !important;
+    text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+    .block-container {
+        padding-top: 1rem;
+        padding-left: 0.9rem;
+        padding-right: 0.9rem;
+    }
+
+    .hero {
+        padding: 18px;
+        border-radius: 16px;
+    }
+
+    .hero-title {
+        font-size: 1.65rem;
+    }
+
+    .hero-subtitle {
+        font-size: 0.96rem;
+    }
+
+    div[data-testid="stButton"] > button {
+        min-height: 52px;
+        padding: 10px 12px;
+    }
+}
 </style>
 """, unsafe_allow_html=True)
 
