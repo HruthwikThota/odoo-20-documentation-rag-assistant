@@ -1,0 +1,4 @@
+Place the two files exported from Colab here:
+  chunks.jsonl.gz
+  embeddings.npy
+(They are about 13 MB together, small enough for a normal GitHub upload.)
