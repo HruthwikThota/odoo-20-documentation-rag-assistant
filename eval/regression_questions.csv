@@ -1,0 +1,3 @@
+question,module,expected_page,type
+How do I assign an employee to a department in Odoo 20?,employees,new_employee,how-to
+How do I change an employee's manager in Odoo 20?,employees,new_employee,how-to

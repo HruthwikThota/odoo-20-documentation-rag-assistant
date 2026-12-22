@@ -1,0 +1,44 @@
+question,expected,rank,sec
+How do I create a reordering rule?,reordering_rules,2,1.0837466716766357
+What is the difference between min and max quantity in a reordering rule?,reordering_rules,2,1.1757750511169434
+How do I set up delivery in two steps (pick and ship)?,receipts_delivery_two_steps,1,1.16758131980896
+How do I receive products in an input location and then move them to stock?,receipts_delivery_two_steps,3,1.106114149093628
+What are lead times and how do they affect delivery dates?,lead_times,1,1.0193836688995361
+How do I track products by lot numbers?,lots,1,0.9405612945556641
+How do I track products using serial numbers?,serial_numbers,2,0.9448997974395752
+How do I add landed costs to a vendor bill?,landed_costs,1,1.0963053703308105
+How do I set up dropshipping?,dropshipping,1,1.0812256336212158
+How do I do a cycle count of my inventory?,cycle_counts,1,1.0383243560791016
+How do I create a request for quotation (RFQ)?,rfq,2,1.1928789615631104
+How do I create a bill of materials?,bill_configuration,1,1.1457128524780273
+What are work orders in manufacturing?,manufacturing_work_orders,1,1.1893277168273926
+What is the Shop Floor module used for?,shop_floor_overview,1,1.2425837516784668
+How do I handle a backorder in manufacturing?,manufacturing_backorders,1,1.1062371730804443
+How do I create a quality control point?,quality_control_points,1,1.306429147720337
+How do I create a quality alert?,quality_alerts,1,1.2367024421691895
+How do I submit a maintenance request?,maintenance_requests,2,1.084019660949707
+How do I create a repair order?,repair_orders,1,1.1640596389770508
+How do I add a discount on a quotation?,discounts,1,1.2917768955230713
+What is the invoicing policy for a product (ordered vs delivered quantities)?,invoicing_policy,2,1.3263728618621826
+How do I create product variants?,variants,1,1.0302820205688477
+How do I mark an opportunity as lost?,lost_opportunities,1,1.1331148147583008
+How do I invoice a point of sale order?,pos_invoices,1,1.1894733905792236
+How do I set up a subscription for recurring sales?,subscriptions,1,1.2422497272491455
+How do I create a credit note for a customer invoice?,credit_notes,1,1.5015137195587158
+How do I set up payment terms on an invoice?,payment_terms,1,1.4811201095581055
+How do I reconcile a bank statement?,reconciliation,3,1.1735968589782715
+How do I synchronize my bank account with Odoo?,bank_synchronization,4,1.4139063358306885
+How do fiscal positions map taxes?,fiscal_positions,1,1.261446475982666
+How do I enter and pay a vendor bill?,vendor_bills,3,1.5035417079925537
+How do I submit an expense report?,submit_expenses,1,1.1606121063232422
+How do I request time off?,request_time_off,1,1.4651167392730713
+How do I configure time off types?,time_off_types,1,1.3668665885925293
+How do I post a job position for recruitment?,post_job,1,1.433100938796997
+How do I manage the recruitment flow from application to hire?,recruitment_flow,1,1.4336211681365967
+How do I create a project template?,project_templates,1,1.2660956382751465
+How do I add milestones to a project?,project_milestones,1,1.4500348567962646
+How do I record timesheets?,timesheets,1,1.3831658363342285
+How do I set up a helpdesk team?,helpdesk,1,1.1869146823883057
+How do I send a mass mailing campaign?,email_marketing,1,1.5471365451812744
+How do I send a document for signature?,request_signatures,1,1.8007750511169434
+How do I set up a live chat channel on my website?,livechat,1,1.6686408519744873

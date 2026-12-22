@@ -1,0 +1,51 @@
+question,module,expected_page,type
+How do I create a reordering rule?,inventory,reordering_rules,how-to
+What is the difference between min and max quantity in a reordering rule?,inventory,reordering_rules,concept
+How do I set up delivery in two steps (pick and ship)?,inventory,receipts_delivery_two_steps,how-to
+How do I receive products in an input location and then move them to stock?,inventory,receipts_delivery_two_steps,how-to
+What are lead times and how do they affect delivery dates?,inventory,lead_times,concept
+How do I track products by lot numbers?,inventory,lots,how-to
+How do I track products using serial numbers?,inventory,serial_numbers,how-to
+How do I add landed costs to a vendor bill?,inventory,landed_costs,how-to
+How do I set up dropshipping?,inventory,dropshipping,how-to
+How do I do a cycle count of my inventory?,inventory,cycle_counts,how-to
+How do I create a request for quotation (RFQ)?,purchase,rfq,how-to
+How do I create a bill of materials?,manufacturing,bill_configuration,how-to
+What are work orders in manufacturing?,manufacturing,manufacturing_work_orders,concept
+What is the Shop Floor module used for?,manufacturing,shop_floor_overview,concept
+How do I handle a backorder in manufacturing?,manufacturing,manufacturing_backorders,how-to
+How do I create a quality control point?,quality,quality_control_points,how-to
+How do I create a quality alert?,quality,quality_alerts,how-to
+How do I submit a maintenance request?,maintenance,maintenance_requests,how-to
+How do I create a repair order?,repairs,repair_orders,how-to
+How do I add a discount on a quotation?,sales,discounts,how-to
+What is the invoicing policy for a product (ordered vs delivered quantities)?,sales,invoicing_policy,concept
+How do I create product variants?,sales,variants,how-to
+How do I mark an opportunity as lost?,crm,lost_opportunities,how-to
+How do I invoice a point of sale order?,point_of_sale,pos_invoices,how-to
+How do I set up a subscription for recurring sales?,subscriptions,subscriptions,how-to
+How do I create a credit note for a customer invoice?,accounting,credit_notes,how-to
+How do I set up payment terms on an invoice?,accounting,payment_terms,how-to
+How do I reconcile a bank statement?,accounting,reconciliation,how-to
+How do I synchronize my bank account with Odoo?,accounting,bank_synchronization,how-to
+How do fiscal positions map taxes?,accounting,fiscal_positions,concept
+How do I enter and pay a vendor bill?,accounting,vendor_bills,how-to
+How do I submit an expense report?,expenses,submit_expenses,how-to
+How do I request time off?,hr,request_time_off,how-to
+How do I configure time off types?,hr,time_off_types,how-to
+How do I post a job position for recruitment?,recruitment,post_job,how-to
+How do I manage the recruitment flow from application to hire?,recruitment,recruitment_flow,how-to
+How do I create a project template?,project,project_templates,how-to
+How do I add milestones to a project?,project,project_milestones,how-to
+How do I record timesheets?,timesheets,timesheets,how-to
+How do I set up a helpdesk team?,helpdesk,helpdesk,how-to
+How do I send a mass mailing campaign?,marketing,email_marketing,how-to
+How do I send a document for signature?,productivity,request_signatures,how-to
+How do I set up a live chat channel on my website?,websites,livechat,how-to
+Who won the cricket world cup?,-,none,out-of-scope
+Give me a recipe for chicken biryani.,-,none,out-of-scope
+What is the price of an Odoo Enterprise subscription per user?,-,none,out-of-scope
+What is the capital of France?,-,none,out-of-scope
+Write a Python function to reverse a string.,-,none,out-of-scope
+How do I configure SAP S/4HANA?,-,none,out-of-scope
+What will the stock market do tomorrow?,-,none,out-of-scope
