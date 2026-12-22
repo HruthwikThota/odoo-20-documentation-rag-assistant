@@ -1,5 +1,6 @@
 """Odoo 20.0 Documentation RAG Assistant."""
 
+import base64
 import os
 import streamlit as st
 
@@ -363,43 +364,49 @@ with st.sidebar:
 
 
 # ==================================================
-# MAIN HEADER
+# PREMIUM VIDEO HERO SECTION
 # ==================================================
 
-logo_col, title_col = st.columns([1, 5])
+VIDEO_PATH = "videos/odoo_hero.mp4"
 
-with logo_col:
-    if os.path.exists(LOGO):
-        st.image(LOGO, width=150)
+st.markdown("""
+<style>
+.hero-video-container {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 18px;
+    margin: 8px 0 24px 0;
+    background: #100820;
+    border: 1px solid rgba(190, 90, 255, 0.35);
+}
 
-with title_col:
-    st.markdown(
-        """
-        <div style="padding-top:8px;">
-            <span class="hero-title">Docs Assistant</span>
-            <span class="unofficial">UNOFFICIAL</span>
-            <div class="hero-subtitle">
-                Your intelligent guide to Odoo 20.0 documentation.
-            </div>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
+.hero-video-container video {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 18px;
+}
+</style>
+""", unsafe_allow_html=True)
 
+if os.path.exists(VIDEO_PATH):
+    with open(VIDEO_PATH, "rb") as video_file:
+        video_bytes = video_file.read()
 
-# ==================================================
-# WELCOME BANNER
-# ==================================================
+    video_base64 = base64.b64encode(video_bytes).decode("utf-8")
 
-dev_col, apps_col = st.columns([1, 1])
-
-with dev_col:
-    if os.path.exists(DEVELOPER_IMAGE):
-        st.image(DEVELOPER_IMAGE, use_container_width=True)
-
-with apps_col:
-    if os.path.exists(APPS_IMAGE):
-        st.image(APPS_IMAGE, use_container_width=True)
+    st.markdown(f"""
+    <div class="hero-video-container">
+        <video autoplay muted loop playsinline preload="auto">
+            <source src="data:video/mp4;base64,{video_base64}"
+                    type="video/mp4">
+        </video>
+    </div>
+    """, unsafe_allow_html=True)
+else:
+    st.error("Hero video not found. Check videos/odoo_hero.mp4")
 
 
 # ==================================================
