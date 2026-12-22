@@ -6,7 +6,7 @@ from pathlib import Path
 import streamlit as st
 import streamlit.components.v1 as components
 
-from rag_core import KnowledgeBase, make_llm, make_rewriter, answer_question
+from rag_core import KnowledgeBase, make_llm, make_rewriter, answer_question, REFUSAL
 
 
 # ---------------------------------------------------------
@@ -21,22 +21,6 @@ st.set_page_config(
 
 BASE_DIR = Path(__file__).resolve().parent
 VIDEO_PATH = BASE_DIR / "videos" / "odoo_hero.mp4"
-
-APP_OPTIONS = [
-    "All apps", "Accounting", "AI", "Appointments", "Appraisals",
-    "Approvals", "Attendances", "Barcode", "Blog", "Calendar", "CRM",
-    "Dashboards", "Data Cleaning", "Discuss", "Documents", "eCommerce",
-    "eLearning", "Email Marketing", "Employees", "ESG", "Events",
-    "Expenses", "Fleet", "Forum", "Frontdesk",
-    "General settings and administration", "Helpdesk", "Inventory", "IoT",
-    "Knowledge", "Live Chat", "Lunch", "Maintenance", "Manufacturing",
-    "Marketing Automation", "Marketing Card", "Payment providers", "Payroll",
-    "Phone", "Planning", "PLM", "Point of Sale", "Project", "Purchase",
-    "Quality", "Recruitment", "Referrals", "Rental", "Repairs", "Sales",
-    "Sign", "SMS Marketing", "Social Marketing", "Spreadsheet", "Studio",
-    "Subscriptions", "Surveys", "Time Off", "Timesheets", "To-do",
-    "Website", "WhatsApp",
-]
 
 SUGGESTIONS = [
     ("🏷️", "How do I add a discount on a quotation?"),
@@ -138,7 +122,7 @@ st.markdown(
         border-color: #d88aff;
     }
 
-    /* Hero and section styling */
+    /* Section styling */
     .section-title {
         font-size: 25px;
         font-weight: 800;
@@ -215,6 +199,12 @@ st.markdown(
         border-radius: 13px;
     }
 
+    [data-testid="stExpander"] {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: rgba(33,20,47,.82);
+    }
+
     @media (max-width: 900px) {
         .stats-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
@@ -228,6 +218,35 @@ st.markdown(
     """,
     unsafe_allow_html=True,
 )
+
+
+# ---------------------------------------------------------
+# SETTINGS & RAG INITIALIZATION
+# ---------------------------------------------------------
+def get_setting(name, default=None):
+    try:
+        return st.secrets[name]
+    except Exception:
+        return os.environ.get(name, default)
+
+
+@st.cache_resource(show_spinner="Loading Odoo documentation knowledge base...")
+def load_rag(api_key):
+    use_reranker = str(get_setting("USE_RERANKER", "1")) != "0"
+    kb = KnowledgeBase(str(BASE_DIR / "data"), use_reranker=use_reranker)
+    llm = make_llm(api_key)
+    rewriter = make_rewriter(api_key)
+    return kb, llm, rewriter
+
+
+api_key = get_setting("GROQ_API_KEY")
+if not api_key:
+    st.error("GROQ_API_KEY is missing. Add it in Streamlit secrets or as an environment variable.")
+    st.stop()
+
+kb, llm, rewriter = load_rag(api_key)
+group_labels = {label: gid for gid, label in kb.groups}
+app_options = ["All apps"] + list(group_labels.keys())
 
 
 # ---------------------------------------------------------
@@ -262,10 +281,11 @@ with st.sidebar:
 
     selected_app = st.selectbox(
         "Select an application",
-        APP_OPTIONS,
+        app_options,
         index=0,
         key="selected_app",
     )
+    group = None if selected_app == "All apps" else group_labels[selected_app]
     st.caption("Choose an app to focus the documentation search. Use All apps for general questions.")
 
     st.divider()
@@ -298,140 +318,88 @@ with st.sidebar:
     )
 
 
-# ---------------------------------------------------------
-# VIDEO HERO
-# Render in an isolated HTML component to avoid Markdown
-# interpreting the HTML as a code block.
-# ---------------------------------------------------------
-if VIDEO_PATH.is_file():
-    video_b64 = base64.b64encode(VIDEO_PATH.read_bytes()).decode("ascii")
-    hero_html = f"""
-    <!DOCTYPE html>
-    <html>
-    <head>
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <style>
-        * {{ box-sizing: border-box; }}
-        html, body {{
-          margin: 0;
-          padding: 0;
-          width: 100%;
-          height: 100%;
-          overflow: hidden;
-          background: #10091c;
-          font-family: Inter, Arial, sans-serif;
-        }}
-        .hero {{
-          position: relative;
-          width: 100%;
-          height: 100%;
-          min-height: 350px;
-          overflow: hidden;
-          border-radius: 19px;
-          border: 1px solid rgba(211,139,255,.35);
-          background: #160b25;
-          box-shadow: 0 15px 48px rgba(0,0,0,.32);
-          isolation: isolate;
-        }}
-        video {{
-          position: absolute;
-          inset: 0;
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-          object-position: center center;
-          z-index: -2;
-        }}
-        .shade {{
-          position: absolute;
-          inset: 0;
-          z-index: -1;
-          background: linear-gradient(
-            90deg,
-            rgba(13,6,25,.82) 0%,
-            rgba(13,6,25,.62) 43%,
-            rgba(13,6,25,.10) 100%
-          );
-        }}
-        .content {{
-          position: absolute;
-          inset: 0;
-          display: flex;
-          flex-direction: column;
-          justify-content: center;
-          align-items: flex-start;
-          padding: clamp(24px, 4.2vw, 62px);
-          max-width: 850px;
-          pointer-events: none;
-        }}
-        .kicker {{
-          color: #e4a7ff;
-          font-size: 14px;
-          font-weight: 800;
-          letter-spacing: 3px;
-          margin-bottom: 13px;
-        }}
-        h1 {{
-          color: #fff;
-          font-size: clamp(32px, 4.2vw, 59px);
-          line-height: 1.08;
-          font-weight: 850;
-          letter-spacing: -1.7px;
-          margin: 0 0 16px;
-        }}
-        .subtitle {{
-          color: #f0e6fa;
-          font-size: clamp(14px, 1.35vw, 18px);
-          line-height: 1.6;
-          max-width: 610px;
-          margin: 0;
-        }}
-        @media (max-width: 600px) {{
-          .hero {{ min-height: 320px; }}
-          .content {{ padding: 22px; }}
-          h1 {{ font-size: 34px; }}
-          .subtitle {{ max-width: 95%; font-size: 14px; }}
-          .shade {{
-            background: linear-gradient(90deg, rgba(13,6,25,.82), rgba(13,6,25,.42));
-          }}
-        }}
-      </style>
-    </head>
-    <body>
-      <section class="hero">
-        <video autoplay muted loop playsinline preload="auto">
-          <source src="data:video/mp4;base64,{video_b64}" type="video/mp4">
-        </video>
-        <div class="shade"></div>
-        <div class="content">
-          <div class="kicker">ODOO 20.0</div>
-          <h1>Documentation Assistant</h1>
-          <p class="subtitle">
-            Ask, Learn, and Get Answers from the Official Odoo 20.0 Documentation.
-          </p>
+# ==================================================
+# VIDEO HERO SECTION
+# ==================================================
+
+video_path = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)),
+    "videos",
+    "odoo_hero.mp4"
+)
+
+if os.path.exists(video_path):
+    with open(video_path, "rb") as video_file:
+        video_base64 = base64.b64encode(video_file.read()).decode("utf-8")
+
+    components.html(
+        f"""
+        <div class="video-hero">
+            <video
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="auto"
+                class="hero-video"
+            >
+                <source
+                    src="data:video/mp4;base64,{video_base64}"
+                    type="video/mp4"
+                >
+            </video>
         </div>
-      </section>
-    </body>
-    </html>
-    """
-    components.html(hero_html, height=410, scrolling=False)
+
+        <style>
+            html, body {{
+                margin: 0;
+                padding: 0;
+                background: transparent;
+                overflow: hidden;
+            }}
+
+            .video-hero {{
+                width: 100%;
+                height: 340px;
+                position: relative;
+                overflow: hidden;
+                border-radius: 20px;
+                border: 1px solid rgba(192, 110, 255, 0.4);
+                background: #160a24;
+            }}
+
+            .hero-video {{
+                display: block;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: center;
+                border: none;
+            }}
+        </style>
+        """,
+        height=350,
+        scrolling=False,
+    )
 else:
-    st.error(f"Hero video not found: {VIDEO_PATH}")
+    st.error("Hero video not found. Check videos/odoo_hero.mp4")
 
 
 # ---------------------------------------------------------
 # STATISTICS
 # ---------------------------------------------------------
+n_pages = len({m["source_path"] for m in kb.meta})
+
 st.markdown(
-    """
+    f"""
     <div class="stats-row">
       <div class="stat-card">
         <div class="stat-icon">▤</div>
-        <div><div class="stat-value">899</div><div class="stat-label">Documentation Pages</div></div>
+        <div><div class="stat-value">{n_pages:,}</div><div class="stat-label">Documentation Pages</div></div>
       </div>
       <div class="stat-card">
         <div class="stat-icon">▱</div>
-        <div><div class="stat-value">62</div><div class="stat-label">Apps and Sections</div></div>
+        <div><div class="stat-value">{len(kb.groups)}</div><div class="stat-label">Apps and Sections</div></div>
       </div>
       <div class="stat-card">
         <div class="stat-icon">♢</div>
@@ -487,17 +455,24 @@ if submitted and question_input.strip():
 
 
 # ---------------------------------------------------------
-# RAG INITIALIZATION
+# SOURCE RENDERER
 # ---------------------------------------------------------
-@st.cache_resource
-def load_rag():
-    api_key = st.secrets.get("GROQ_API_KEY", os.getenv("GROQ_API_KEY"))
-    if not api_key:
-        raise ValueError("GROQ_API_KEY is missing from Streamlit secrets.")
-    kb = KnowledgeBase()
-    llm = make_llm(api_key)
-    rewriter = make_rewriter(api_key)
-    return kb, llm, rewriter
+def show_sources(sources):
+    if not sources:
+        return
+    with st.expander(f"📎 Sources ({len(sources)})"):
+        for s in sources:
+            label = (
+                f"**[{s['n']}]** "
+                + (f"[{s['section']}]({s['url']})" if s.get("url") else f"{s['section']}")
+            )
+            st.markdown(label)
+            if s.get("current_content") == "changed" and s.get("url"):
+                st.caption("This page has changed in the current Odoo docs: the link opens the newer version.")
+            elif s.get("current_content") == "changed":
+                st.caption("This page has changed in the current Odoo docs.")
+            elif s.get("current_content") == "no_match":
+                st.caption("No matching page was found in the current Odoo docs.")
 
 
 # ---------------------------------------------------------
@@ -511,21 +486,31 @@ if st.session_state.pending_question:
 
     try:
         with st.spinner("Searching Odoo documentation and preparing your answer..."):
-            kb, llm, rewriter = load_rag()
-            result = answer_question(
-                question=question,
-                kb=kb,
-                llm=llm,
-                app_filter=None if selected_app == "All apps" else selected_app,
+            res = answer_question(
+                kb,
+                llm,
+                question,
+                k=6,
+                group=group,
                 rewriter=rewriter,
             )
 
-        answer = result if isinstance(result, str) else str(result)
-        st.session_state.messages.append({"role": "assistant", "content": answer})
+        if res["answer"] is None:
+            answer = "The language model is busy or rate-limited right now. Please try again in a minute."
+            sources = []
+            is_error = True
+        else:
+            answer = res["answer"]
+            sources = res["sources"]
+            is_error = False
+
+        st.session_state.messages.append(
+            {"role": "assistant", "content": answer, "sources": sources, "is_error": is_error}
+        )
 
     except Exception as error:
         st.session_state.messages.append(
-            {"role": "assistant", "content": f"Unable to generate an answer: {error}"}
+            {"role": "assistant", "content": f"Unable to generate an answer: {error}", "sources": [], "is_error": True}
         )
 
 
@@ -536,7 +521,12 @@ if st.session_state.messages:
     st.markdown('<div class="section-title">Conversation</div>', unsafe_allow_html=True)
     for message in st.session_state.messages:
         with st.chat_message(message["role"]):
-            st.markdown(message["content"])
+            if message["role"] == "assistant" and message.get("is_error"):
+                st.warning(message["content"])
+            else:
+                st.markdown(message["content"])
+                if message["role"] == "assistant":
+                    show_sources(message.get("sources", []))
 
 
 # ---------------------------------------------------------
