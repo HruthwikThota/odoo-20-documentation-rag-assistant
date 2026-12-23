@@ -1,0 +1,11 @@
+
+services:
+  odoo-rag-assistant:
+    build: .
+    container_name: odoo-rag-assistant
+    ports:
+      - "8501:8501"
+    environment:
+      GROQ_API_KEY: ${GROQ_API_KEY}
+      USE_RERANKER: "1"
+    restart: unless-stopped
